@@ -1,0 +1,79 @@
+# -----------------------------
+# PRACTICAL 6: DATA VISUALIZATION USING R (NO PACKAGES)
+# -----------------------------
+
+# 1️⃣ Create sample data
+students <- c("Harsh", "Anita", "Ravi", "Neha", "Raj")
+marks <- c(78, 85, 90, 66, 80)
+
+# 2️⃣ Display data
+print("Student Marks Data:")
+print(data.frame(students, marks))
+
+# -----------------------------
+# BAR CHART
+# -----------------------------
+barplot(
+  marks,
+  names.arg = students,
+  col = "skyblue",
+  main = "Bar Chart - Students' Marks",
+  xlab = "Students",
+  ylab = "Marks",
+  border = "black"
+)
+
+# -----------------------------
+# PIE CHART
+# -----------------------------
+pie(
+  marks,
+  labels = students,
+  main = "Pie Chart - Marks Distribution",
+  col = rainbow(length(marks))
+)
+
+# -----------------------------
+# LINE CHART
+# -----------------------------
+plot(
+  marks,
+  type = "o",               # 'o' means both points and lines
+  col = "blue",
+  main = "Line Chart - Student Marks",
+  xlab = "Student Index",
+  ylab = "Marks"
+)
+axis(1, at = 1:length(students), labels = students)
+
+# -----------------------------
+# HISTOGRAM
+# -----------------------------
+hist(
+  marks,
+  main = "Histogram - Distribution of Marks",
+  col = "lightgreen",
+  xlab = "Marks Range",
+  ylab = "Frequency",
+  border = "black"
+)
+
+# -----------------------------
+# SCATTER PLOT
+# -----------------------------
+hours_study <- c(4, 5, 6, 3, 4)
+plot(
+  hours_study,
+  marks,
+  main = "Scatter Plot - Study Hours vs Marks",
+  xlab = "Hours of Study",
+  ylab = "Marks",
+  col = "red",
+  pch = 19
+)
+abline(lm(marks ~ hours_study), col = "blue") # regression line
+
+# -----------------------------
+# END OF PRACTICAL
+# -----------------------------
+print("✅ Visualization completed successfully without any packages!")

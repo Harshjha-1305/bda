@@ -1,0 +1,42 @@
+Practical 2 - Execute NoSQL Commands (MongoDB)
+
+# Start MongoDB
+mongod
+mongo
+
+# MongoDB Commands
+// 1. Create / Switch Database
+use bda;
+
+// 2. Create Collection
+db.createCollection("students");
+
+// 3. Insert Documents
+db.students.insertOne({name: "Harsh", marks: 85});
+db.students.insertMany([
+  {name: "Anita", marks: 90},
+  {name: "Ravi", marks: 78},
+  {name: "Neha", marks: 95}
+]);
+
+// 4. Display all Documents
+db.students.find();
+
+// 5. Conditional Query
+db.students.find({marks: {$gt: 80}});
+
+// 6. Projection (show specific fields)
+db.students.find({}, {name: 1, marks: 1});
+
+// 7. Update a Record
+db.students.updateOne({name: "Ravi"}, {$set: {marks: 88}});
+
+// 8. Delete a Record
+db.students.deleteOne({name: "Anita"});
+
+// 9. Count Documents
+db.students.countDocuments();
+
+// 10. Drop Collection
+db.students.drop();
+

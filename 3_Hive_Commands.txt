@@ -1,0 +1,40 @@
+Practical 3 - Execute Hive Commands
+
+# Open Hive shell
+hive
+
+# HiveQL Commands
+-- 1. Create Database
+CREATE DATABASE bda_db;
+
+-- 2. Use Database
+USE bda_db;
+
+-- 3. Create Table
+CREATE TABLE students (
+  id INT,
+  name STRING,
+  marks INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE;
+
+-- 4. Load Data into Table
+LOAD DATA LOCAL INPATH '/home/hduser/students.csv' INTO TABLE students;
+
+-- 5. Display Table Data
+SELECT * FROM students;
+
+-- 6. Filter Data
+SELECT name, marks FROM students WHERE marks > 80;
+
+-- 7. Count Rows
+SELECT COUNT(*) FROM students;
+
+-- 8. Describe Table
+DESCRIBE students;
+
+-- 9. Drop Table
+DROP TABLE students;
+

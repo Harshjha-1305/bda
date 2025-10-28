@@ -1,0 +1,31 @@
+Practical 1 - Execute HDFS Basic Commands
+
+# Start Hadoop services
+start-dfs.sh
+start-yarn.sh
+jps
+
+# Basic HDFS Commands
+# 1. Create directory
+hdfs dfs -mkdir /bda
+
+# 2. Check list of files/folders
+hdfs dfs -ls /
+
+# 3. Upload file from local to HDFS
+hdfs dfs -put /home/hduser/sample.txt /bda/
+
+# 4. List directory contents
+hdfs dfs -ls /bda
+
+# 5. View file content
+hdfs dfs -cat /bda/sample.txt
+
+# 6. Copy file back to local
+hdfs dfs -get /bda/sample.txt /home/hduser/Desktop/
+
+# 7. Remove a file
+hdfs dfs -rm /bda/sample.txt
+
+# 8. Remove directory
+hdfs dfs -rm -r /bda
